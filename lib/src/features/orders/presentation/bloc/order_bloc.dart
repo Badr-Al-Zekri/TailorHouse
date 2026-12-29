@@ -93,7 +93,7 @@ class OrderBloc extends Bloc<OrderEvent, OrderState> {
       ),
     );
 
-    result.fold(
+    await result.fold<Future<void>>(
       onSuccess: (output) async {
         // Fetch full orders from list items
         final fullOrders = <Order>[];
@@ -108,7 +108,7 @@ class OrderBloc extends Bloc<OrderEvent, OrderState> {
         }
         emit(OrdersLoaded(fullOrders));
       },
-      onFailure: (failure) => emit(OrderError(failure.message)),
+      onFailure: (failure) async => emit(OrderError(failure.message)),
     );
   }
 
@@ -125,7 +125,7 @@ class OrderBloc extends Bloc<OrderEvent, OrderState> {
       ),
     );
 
-    result.fold(
+    await result.fold<Future<void>>(
       onSuccess: (output) async {
         // Fetch full orders from list items
         final fullOrders = <Order>[];
@@ -140,7 +140,7 @@ class OrderBloc extends Bloc<OrderEvent, OrderState> {
         }
         emit(OrdersLoaded(fullOrders));
       },
-      onFailure: (failure) => emit(OrderError(failure.message)),
+      onFailure: (failure) async => emit(OrderError(failure.message)),
     );
   }
 
