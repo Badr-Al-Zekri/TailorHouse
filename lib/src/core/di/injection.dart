@@ -40,7 +40,9 @@ void _registerCoreDependencies() {
   // Dio for HTTP requests
   sl.registerLazySingleton<Dio>(() {
     final dio = Dio();
-    dio.options.baseUrl = 'https://api.tailorhouse.com'; // TODO: Update with actual API URL
+    // No backend yet. Pass --dart-define=API_BASE_URL=... when one exists.
+    dio.options.baseUrl = const String.fromEnvironment('API_BASE_URL',
+        defaultValue: 'https://api.invalid');
     dio.options.connectTimeout = const Duration(seconds: 30);
     dio.options.receiveTimeout = const Duration(seconds: 30);
     dio.options.headers = {
