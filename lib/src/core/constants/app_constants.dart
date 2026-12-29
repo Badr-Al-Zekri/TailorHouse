@@ -1,7 +1,8 @@
 /// Application-wide constants
 abstract class AppConstants {
   // API endpoints (placeholder)
-  static const String apiBaseUrl = 'https://api.tailorhouse.app/v1';
+  static const String apiBaseUrl = String.fromEnvironment('API_BASE_URL',
+      defaultValue: 'https://api.invalid');
   
   // Storage keys
   static const String authTokenKey = 'auth_token';
